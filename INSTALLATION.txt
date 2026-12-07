@@ -1,0 +1,33 @@
+SHOFT — INSTALLATION WINDOWS (PHASE 2)
+
+IMPORTANT : extraire tout le dossier SHOFT avant d’ouvrir PowerShell.
+Le dossier de travail doit contenir package.json, app.json, src\ et backend\.
+
+1) Ouvrir PowerShell dans le dossier SHOFT et installer les dépendances :
+   npm.cmd install
+   Attendre la fin complète. Cette étape installe notamment expo-splash-screen.
+
+2) Terminal 1 — API :
+   npm.cmd run api
+   Laisser cette fenêtre ouverte. Ne pas répondre O à « Terminer le programme ».
+
+3) Vérifier l’API dans le navigateur :
+   http://127.0.0.1:4000/health
+   La réponse doit contenir : \"ok\":true
+   La racine http://127.0.0.1:4000/ affiche aussi un état JSON de l’API.
+
+4) Terminal 2 — Interface :
+   cd "C:\Users\WIN 11 PRO\Downloads\SHOFT_PHASE2_COMPLETE_PROJECT\SHOFT"
+   npm.cmd run web -- --clear
+   Ouvrir l’adresse localhost affichée par Expo.
+
+5) Test API facultatif (dans un troisième terminal, depuis SHOFT) :
+   npm.cmd run test:api
+
+Dépannage : si expo-splash-screen est introuvable, l’étape npm.cmd install n’a pas
+été terminée avec succès ou n’a pas été exécutée dans le dossier qui contient
+package.json. Ne lance pas Expo avant la fin de l’installation.
+
+Données API locales : backend\data\shoft-db.json (créé au premier lancement).
+Aucun prestataire de paiement réel n’est configuré. Les commandes restent impayées
+tant qu’un webhook autorisé ne confirme pas le paiement.
