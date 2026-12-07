@@ -35,4 +35,4 @@ for (const file of files) {
 }
 
 if (failures) process.exit(1);
-console.log('Contrôle SHOFT noir & blanc réussi.');
+console.log('Contrôle SHOFT monochrome blanc / gris / graphite réussi.');

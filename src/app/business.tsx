@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-const BLUE = '#111111';
+const BLUE = '#262626';
 
 export default function BusinessScreen() {
   const [name, setName] = useState('');
@@ -183,7 +183,7 @@ export default function BusinessScreen() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: '#FFFFFF' },
+  safe: { flex: 1, backgroundColor: '#F5F5F5' },
   container: { padding: 22, paddingBottom: 45 },
   header: {
     flexDirection: 'row',
@@ -195,24 +195,24 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 12,
-    backgroundColor: '#000000',
+    backgroundColor: '#262626',
     justifyContent: 'center',
     alignItems: 'center',
   },
   crown: { color: '#FFFFFF', fontSize: 26 },
-  brand: { fontSize: 19, fontWeight: '900', color: '#111111' },
+  brand: { fontSize: 19, fontWeight: '900', color: '#222222' },
   tag: { color: BLUE, fontWeight: '900', fontSize: 11, letterSpacing: 2 },
   title: {
     fontSize: 30,
     fontWeight: '900',
-    color: '#111111',
+    color: '#222222',
     marginTop: 9,
   },
-  subtitle: { color: '#707070', fontSize: 14, marginTop: 8, lineHeight: 21 },
+  subtitle: { color: '#747474', fontSize: 14, marginTop: 8, lineHeight: 21 },
   section: {
     fontSize: 19,
     fontWeight: '900',
-    color: '#111111',
+    color: '#222222',
     marginTop: 28,
     marginBottom: 13,
   },
@@ -225,13 +225,13 @@ const styles = StyleSheet.create({
   },
   input: {
     borderWidth: 1,
-    borderColor: '#E6E6E6',
+    borderColor: '#E3E3E3',
     borderRadius: 13,
     paddingHorizontal: 15,
     paddingVertical: 14,
     fontSize: 14,
-    color: '#111111',
-    backgroundColor: '#FFFFFF',
+    color: '#222222',
+    backgroundColor: '#F5F5F5',
   },
   multiline: { minHeight: 95, textAlignVertical: 'top' },
   separator: { height: 1, backgroundColor: '#E6E6E6', marginTop: 28 },
@@ -240,11 +240,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 11,
     borderWidth: 1,
-    borderColor: '#E6E6E6',
+    borderColor: '#E3E3E3',
     borderRadius: 20,
   },
   categoryActive: { backgroundColor: BLUE, borderColor: BLUE },
-  categoryText: { color: '#707070', fontSize: 12, fontWeight: '700' },
+  categoryText: { color: '#747474', fontSize: 12, fontWeight: '700' },
   categoryTextActive: { color: '#FFFFFF' },
   button: {
     backgroundColor: BLUE,

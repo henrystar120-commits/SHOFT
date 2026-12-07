@@ -37,9 +37,9 @@ type Product = {
 type Shop = { name: string; initials: string; category: string; rating: string; location: string; verified?: boolean };
 
 const C = {
-  ink: '#111111', muted: '#707070', blue: '#111111', blueDark: '#000000', pale: '#F2F2F2',
-  page: '#FFFFFF', white: '#FFFFFF', line: '#E6E6E6', green: '#4B4B4B', red: '#555555',
-  gold: '#2B2B2B', dark: '#000000', soft: '#FAFAFA',
+  ink: '#222222', muted: '#747474', blue: '#262626', blueDark: '#EAEAEA', pale: '#EEEEEE',
+  page: '#F5F5F5', white: '#FFFFFF', line: '#E3E3E3', green: '#555555', red: '#555555',
+  gold: '#444444', dark: '#262626', soft: 'rgba(255,255,255,0.76)',
 };
 
 const CATEGORIES: { name: Category; icon: string }[] = [
@@ -753,7 +753,7 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
       <View style={styles.header}>
         <Pressable onPress={() => go('home')} style={styles.brandBlock}><View style={styles.logoMark}><Text style={styles.logoCrown}>♛</Text></View><View><Text style={styles.brandName}>SHOFT</Text><Text style={styles.brandTagline}>MARKETPLACE</Text></View></Pressable>
         {width > 760 ? <View style={styles.desktopLinks}>{[['Accueil','home'],['Découvrir','explore'],['Business','seller']].map(([label, target]) => <Pressable key={target} onPress={() => go(target as Screen)}><Text style={[styles.desktopLink, screen === target && styles.desktopLinkActive]}>{label}</Text></Pressable>)}</View> : null}
@@ -796,9 +796,9 @@ export default function HomeScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: C.page },
-  header: { minHeight: 72, backgroundColor: C.white, borderBottomWidth: 1, borderBottomColor: C.line, paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 2 },
+  header: { minHeight: 76, backgroundColor: 'rgba(255,255,255,0.88)', borderBottomWidth: 1, borderBottomColor: 'rgba(220,224,228,0.8)', paddingHorizontal: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 2 },
   brandBlock: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  logoMark: { width: 42, height: 42, borderRadius: 13, backgroundColor: C.dark, alignItems: 'center', justifyContent: 'center' },
+  logoMark: { width: 42, height: 42, borderRadius: 13, backgroundColor: '#262626', alignItems: 'center', justifyContent: 'center' },
   logoCrown: { color: C.white, fontSize: 27 },
   brandName: { color: C.ink, fontSize: 22, fontWeight: '900', letterSpacing: 2 },
   brandTagline: { color: C.muted, fontSize: 8, letterSpacing: 2, fontWeight: '800', marginTop: -2 },
@@ -813,23 +813,23 @@ const styles = StyleSheet.create({
   cartHeaderGlyph: { fontSize: 18 },
   cartCount: { position: 'absolute', top: -5, right: -5, minWidth: 17, height: 17, borderRadius: 9, paddingHorizontal: 4, backgroundColor: C.red, alignItems: 'center', justifyContent: 'center' },
   cartCountText: { color: C.white, fontSize: 9, fontWeight: '900' },
-  profileHeaderButton: { width: 38, height: 38, borderRadius: 13, backgroundColor: C.dark, alignItems: 'center', justifyContent: 'center' },
-  profileHeaderGlyph: { color: C.white, fontWeight: '900', fontSize: 16 },
+  profileHeaderButton: { width: 38, height: 38, borderRadius: 13, backgroundColor: '#E8E8E8', alignItems: 'center', justifyContent: 'center' },
+  profileHeaderGlyph: { color: C.ink, fontWeight: '900', fontSize: 16 },
   scroll: { flex: 1 },
-  content: { paddingTop: 22, paddingBottom: 45 },
-  contentInner: { width: '100%', maxWidth: 1180, alignSelf: 'center' },
+  content: { paddingTop: 28, paddingBottom: 52 },
+  contentInner: { width: '100%', maxWidth: 1240, alignSelf: 'center' },
   welcomeRow: { flexDirection: 'row', alignItems: 'center', marginTop: 6, marginBottom: 22 },
   eyebrow: { color: C.blue, fontSize: 9, letterSpacing: 1.7, fontWeight: '900', marginBottom: 8 },
   welcomeTitle: { color: C.ink, fontSize: 29, fontWeight: '900', letterSpacing: -0.7 },
   welcomeSubtitle: { color: C.muted, fontSize: 13, lineHeight: 20, marginTop: 7, maxWidth: 500 },
   welcomeMark: { width: 58, height: 58, borderRadius: 19, backgroundColor: C.dark, alignItems: 'center', justifyContent: 'center', marginLeft: 12 },
   welcomeMarkText: { color: C.gold, fontSize: 30, fontWeight: '900' },
-  hero: { minHeight: 265, borderRadius: 25, backgroundColor: C.blueDark, padding: 25, flexDirection: 'row', overflow: 'hidden', justifyContent: 'space-between', position: 'relative' },
+  hero: { minHeight: 265, borderRadius: 24, backgroundColor: '#EAEAEA', padding: 29, flexDirection: 'row', overflow: 'hidden', justifyContent: 'space-between', position: 'relative', borderWidth: 1, borderColor: 'rgba(255,255,255,0.9)' },
   heroContent: { flex: 1, zIndex: 1, maxWidth: 490 },
-  heroPill: { alignSelf: 'flex-start', paddingHorizontal: 11, paddingVertical: 7, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.15)' },
-  heroPillText: { color: '#EEEEEE', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
-  heroTitle: { color: C.white, fontSize: 37, lineHeight: 42, fontWeight: '900', marginTop: 14, letterSpacing: -0.8 },
-  heroText: { color: '#D0D0D0', fontSize: 12, lineHeight: 19, marginTop: 10, maxWidth: 330 },
+  heroPill: { alignSelf: 'flex-start', paddingHorizontal: 11, paddingVertical: 7, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.72)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.9)' },
+  heroPillText: { color: '#555555', fontSize: 9, fontWeight: '900', letterSpacing: 1 },
+  heroTitle: { color: C.ink, fontSize: 37, lineHeight: 42, fontWeight: '900', marginTop: 14, letterSpacing: -0.8 },
+  heroText: { color: '#666666', fontSize: 12, lineHeight: 19, marginTop: 10, maxWidth: 330 },
   actionButton: { backgroundColor: C.blue, minHeight: 44, borderRadius: 12, paddingHorizontal: 17, alignItems: 'center', justifyContent: 'center', alignSelf: 'flex-start', marginTop: 17 },
   actionButtonSecondary: { backgroundColor: C.pale, borderWidth: 1, borderColor: '#E5E5E5' },
   actionButtonCompact: { minHeight: 38, paddingHorizontal: 14, marginTop: 15 },
@@ -838,7 +838,7 @@ const styles = StyleSheet.create({
   actionButtonTextCompact: { fontSize: 10 },
   heroArtwork: { width: '37%', minWidth: 130, alignItems: 'center', justifyContent: 'center' },
   heroBag: { fontSize: 94, zIndex: 1 },
-  heroOrb: { width: 175, height: 175, borderRadius: 90, backgroundColor: 'rgba(255,255,255,0.10)', position: 'absolute', right: -12, top: 28 },
+  heroOrb: { width: 205, height: 205, borderRadius: 110, backgroundColor: 'rgba(255,255,255,0.58)', position: 'absolute', right: -12, top: 28 },
   trustStrip: { flexDirection: 'row', justifyContent: 'space-around', flexWrap: 'wrap', backgroundColor: C.white, borderRadius: 16, paddingVertical: 15, paddingHorizontal: 7, marginTop: 13, borderWidth: 1, borderColor: C.line },
   trustItem: { flexDirection: 'row', alignItems: 'center', marginHorizontal: 5, marginVertical: 3 },
   trustIcon: { color: C.green, fontWeight: '900', fontSize: 14, marginRight: 7 },
@@ -853,7 +853,7 @@ const styles = StyleSheet.create({
   homeCategoryEmoji: { color: C.blue, fontSize: 25, fontWeight: '800' },
   homeCategoryName: { color: C.muted, fontSize: 10, fontWeight: '700', marginTop: 8, textAlign: 'center' },
   productGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
-  productCard: { backgroundColor: C.white, borderRadius: 17, borderWidth: 1, borderColor: C.line, overflow: 'hidden', marginBottom: 13, position: 'relative' },
+  productCard: { backgroundColor: 'rgba(255,255,255,0.88)', borderRadius: 18, borderWidth: 1, borderColor: C.line, overflow: 'hidden', marginBottom: 13, position: 'relative' },
   productImageArea: { height: 132, backgroundColor: '#F1F1F1', alignItems: 'center', justifyContent: 'center' },
   productImageCircle: { width: 82, height: 82, borderRadius: 29, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
   productEmoji: { fontSize: 43 },
@@ -880,7 +880,7 @@ const styles = StyleSheet.create({
   compareText: { color: C.muted, fontSize: 16, fontWeight: '800' },
   compareTextActive: { color: C.white },
   shopGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  shopCard: { flexGrow: 1, flexBasis: '46%', minWidth: 220, flexDirection: 'row', alignItems: 'center', padding: 13, backgroundColor: C.white, borderRadius: 15, borderWidth: 1, borderColor: C.line },
+  shopCard: { flexGrow: 1, flexBasis: '46%', minWidth: 220, flexDirection: 'row', alignItems: 'center', padding: 13, backgroundColor: 'rgba(255,255,255,0.78)', borderRadius: 16, borderWidth: 1, borderColor: C.line },
   shopAvatar: { width: 43, height: 43, borderRadius: 14, backgroundColor: C.pale, alignItems: 'center', justifyContent: 'center', marginRight: 10 },
   shopInitials: { color: C.blue, fontSize: 12, fontWeight: '900' },
   shopInfo: { flex: 1 },
@@ -890,10 +890,10 @@ const styles = StyleSheet.create({
   shopCategory: { color: C.muted, fontSize: 9, marginTop: 3 },
   shopMeta: { color: C.muted, fontSize: 8, marginTop: 5 },
   shopArrow: { color: C.muted, fontSize: 23, marginLeft: 6 },
-  sellerBanner: { marginTop: 28, padding: 22, borderRadius: 21, backgroundColor: C.dark, flexDirection: 'row', alignItems: 'center', overflow: 'hidden' },
-  sellerBannerEyebrow: { color: '#CECECE', fontSize: 8, fontWeight: '900', letterSpacing: 1.6 },
-  sellerBannerTitle: { color: C.white, fontSize: 20, lineHeight: 25, fontWeight: '900', marginTop: 8, maxWidth: 430 },
-  sellerBannerText: { color: '#CFCFCF', fontSize: 11, lineHeight: 18, marginTop: 7, maxWidth: 420 },
+  sellerBanner: { marginTop: 28, padding: 22, borderRadius: 21, backgroundColor: '#EAEAEA', flexDirection: 'row', alignItems: 'center', overflow: 'hidden' },
+  sellerBannerEyebrow: { color: '#666666', fontSize: 8, fontWeight: '900', letterSpacing: 1.6 },
+  sellerBannerTitle: { color: C.ink, fontSize: 20, lineHeight: 25, fontWeight: '900', marginTop: 8, maxWidth: 430 },
+  sellerBannerText: { color: '#666666', fontSize: 11, lineHeight: 18, marginTop: 7, maxWidth: 420 },
   sellerBannerEmoji: { fontSize: 60, marginLeft: 10 },
   pageIntro: { marginTop: 7, marginBottom: 18 },
   pageTitle: { color: C.ink, fontSize: 29, fontWeight: '900', letterSpacing: -0.5 },
@@ -958,10 +958,10 @@ const styles = StyleSheet.create({
   roleText: { color: C.muted, fontSize: 9, lineHeight: 15, marginTop: 5 },
   roleLink: { color: C.blue, fontSize: 9, fontWeight: '900', marginTop: 10 },
   demoNote: { color: C.muted, fontSize: 9, lineHeight: 15, marginTop: 13, marginBottom: 13 },
-  dashboardTop: { backgroundColor: C.dark, borderRadius: 20, padding: 22, marginBottom: 14 },
-  dashboardEyebrow: { color: '#CECECE', fontSize: 9, letterSpacing: 1.5, fontWeight: '900' },
-  dashboardTitle: { color: C.white, fontSize: 26, fontWeight: '900', marginTop: 9 },
-  dashboardSubtitle: { color: '#CFCFCF', fontSize: 11, marginTop: 6 },
+  dashboardTop: { backgroundColor: '#EAEAEA', borderRadius: 20, padding: 22, marginBottom: 14 },
+  dashboardEyebrow: { color: '#666666', fontSize: 9, letterSpacing: 1.5, fontWeight: '900' },
+  dashboardTitle: { color: C.ink, fontSize: 26, fontWeight: '900', marginTop: 9 },
+  dashboardSubtitle: { color: '#666666', fontSize: 11, marginTop: 6 },
   statsGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 22 },
   statCard: { width: '48.5%', backgroundColor: C.white, borderRadius: 14, borderWidth: 1, borderColor: C.line, padding: 13, marginBottom: 9 },
   statLabel: { color: C.muted, fontSize: 9, fontWeight: '700' },
@@ -982,7 +982,7 @@ const styles = StyleSheet.create({
   footerCopy: { color: C.muted, fontSize: 9, marginTop: 10 },
   footerLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 19, marginTop: 17 },
   footerLink: { color: C.muted, fontSize: 9 },
-  bottomNav: { minHeight: 65, backgroundColor: C.white, borderTopWidth: 1, borderTopColor: C.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', paddingHorizontal: 4 },
+  bottomNav: { minHeight: 68, backgroundColor: 'rgba(255,255,255,0.94)', borderTopWidth: 1, borderTopColor: C.line, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', paddingHorizontal: 4 },
   navItem: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 7 },
   navIconWrap: { position: 'relative' },
   navIcon: { color: '#777777', fontSize: 21 },
